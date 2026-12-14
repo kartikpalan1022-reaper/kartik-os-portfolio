@@ -1,54 +1,42 @@
-import { profile, education, resume, projects } from '../data/portfolio';
+import { profile } from '../data/portfolio';
+import { resumeDoc } from '../data/resumeDoc';
 
 export function buildResumeText() {
-  const line = '='.repeat(64);
-  const dashes = '-'.repeat(64);
+  const lines = [
+    resumeDoc.name,
+    `${resumeDoc.location} | ${resumeDoc.phone} | ${resumeDoc.email}`,
+    `LinkedIn: ${resumeDoc.linkedin} | GitHub: ${resumeDoc.github} | Portfolio: ${resumeDoc.portfolio}`,
+    '',
+    'PROFESSIONAL SUMMARY',
+    resumeDoc.summary,
+    '',
+    'TECHNICAL SKILLS',
+    ...resumeDoc.skills.map(([label, list]) => `${label}: ${list}`),
+    '',
+    'PROJECTS',
+  ];
 
-  const projectLines = projects
-    .filter((project) => project.priority <= 3)
-    .map(
-      (project) =>
-        `${project.name} — ${project.tagline} | ${project.period}\n` +
-        `  ${project.stack.join(', ')}\n` +
-        (project.demo ? `  Live Demo: ${project.demo}\n` : '') +
-        project.features.map((feature) => `  - ${feature}`).join('\n')
-    )
-    .join('\n\n');
+  for (const project of resumeDoc.projects) {
+    lines.push(
+      '',
+      `${project.name} | ${project.period}`,
+      `${project.stack} | Live Demo: ${project.demo}`,
+      ...project.bullets.map((bullet) => `● ${bullet}`)
+    );
+  }
 
-  const otherProjects = projects
-    .filter((project) => project.priority > 3)
-    .map((project) => `  - ${project.name} — ${project.tagline}`)
-    .join('\n');
+  lines.push(
+    '',
+    'ACHIEVEMENTS',
+    ...resumeDoc.achievements.map((item) => `● ${item}`),
+    '',
+    'EDUCATION',
+    resumeDoc.education.school,
+    resumeDoc.education.degree,
+    resumeDoc.education.coursework
+  );
 
-  return `${line}
-${profile.name.toUpperCase()}
-${profile.location} | ${profile.phone} | ${profile.email}
-LinkedIn: ${profile.linkedin.replace('https://www.', '')} | GitHub: ${profile.github.replace('https://', '')}
-Portfolio: ${profile.portfolio.replace('https://', '')}
-${line}
-
-SUMMARY
-${resume.summary}
-
-TECHNICAL SKILLS
-${resume.skills.map((item) => `  ${item}`).join('\n')}
-
-PROJECTS
-${projectLines}
-
-MORE PROJECTS
-${otherProjects}
-
-ACHIEVEMENTS
-${resume.achievements.map((item) => `  - ${item}`).join('\n')}
-
-EDUCATION
-${resume.education}
-${education.map((item) => `  - ${item.degree}, ${item.school} (${item.period})`).join('\n')}
-
-${dashes}
-Generated from ${profile.name}'s interactive portfolio.
-`;
+  return lines.join('\n') + '\n';
 }
 
 export function downloadResume() {
