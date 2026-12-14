@@ -1,4 +1,4 @@
-import { Download, ExternalLink, FileText, Github, Printer } from 'lucide-react';
+import { Download, ExternalLink, FileDown, FileText, Github, Printer } from 'lucide-react';
 import { profile, resume, projects } from '../data/portfolio';
 import { AppBody, Button } from '../components/Ui';
 import { downloadResume } from '../lib/resumeText';
@@ -24,6 +24,16 @@ export default function ResumeApp() {
             <Download className="h-3.5 w-3.5" />
             Download
           </Button>
+          <Button
+            as="a"
+            href="/Kartik-Palan-Resume.pdf"
+            download="Kartik-Palan-Resume.pdf"
+            variant="secondary"
+            className="h-8"
+          >
+            <FileDown className="h-3.5 w-3.5" />
+            PDF
+          </Button>
         </div>
       </div>
 
@@ -43,6 +53,9 @@ export default function ResumeApp() {
               <p className="mt-1 text-[11.5px] text-white/80">{profile.email}</p>
               <p className="text-[11.5px] text-white/80">
                 linkedin.com/in/kartik-palan · github.com/kartikpalan1022-reaper
+              </p>
+              <p className="text-[11.5px] text-white/80">
+                {profile.portfolio.replace('https://', '')}
               </p>
             </div>
           </header>
@@ -120,7 +133,9 @@ export default function ResumeApp() {
         </article>
 
         <div className="mx-auto mt-3 flex max-w-[720px] flex-wrap items-center justify-center gap-2 text-[11px] text-black/40 dark:text-white/40">
-          <span>The download button saves this resume as a text file. Print saves it as a PDF.</span>
+          <span>
+            Download saves a text file. PDF saves the ready-made PDF. Print saves a PDF from this page.
+          </span>
           <a
             href={profile.github}
             target="_blank"
