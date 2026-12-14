@@ -11,7 +11,7 @@ export const profile = {
   github: 'https://github.com/kartikpalan1022-reaper',
   linkedin: 'https://www.linkedin.com/in/kartik-palan',
   leetcode: 'https://leetcode.com/u/Kartik_Palan',
-  portfolio: 'https://kartik-portfolio-green.vercel.app',
+  portfolio: 'https://kartik-os-portfolio.vercel.app',
   photo: '/kartik-palan.webp',
   headline: 'I build full-stack web apps with React, TypeScript and Node.',
   summary:
